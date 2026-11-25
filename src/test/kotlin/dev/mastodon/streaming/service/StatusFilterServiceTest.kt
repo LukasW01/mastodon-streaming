@@ -11,7 +11,6 @@ import dev.mastodon.streaming.dto.RedisMessage
 import dev.mastodon.streaming.dto.StreamParams
 import dev.mastodon.streaming.util.ChannelName
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
@@ -24,6 +23,8 @@ import org.mockito.junit.jupiter.MockitoExtension
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.whenever
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.json.JsonMapper
 
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -55,7 +56,9 @@ class StatusFilterServiceTest {
     private val keyword = FilterKeyword(7, "Languages", listOf("home", "public"), null, 0, "kotlin", false)
 
     @Spy
-    private val objectMapper: ObjectMapper = ObjectMapper().findAndRegisterModules()
+    private val objectMapper: ObjectMapper = JsonMapper.builder()
+        .findAndAddModules()
+        .build()
 
     @Mock
     private lateinit var blockService: BlockService
@@ -135,8 +138,8 @@ class StatusFilterServiceTest {
 
         val result = objectMapper.readTree(statusFilterService.filter(session, resolution, RedisMessage("update", objectMapper.readTree(LOCAL_STATUS))))
 
-        assertEquals("1", result["id"].asText())
-        assertEquals("<p>Kotlin</p>", result["content"].asText())
+        assertEquals("1", result["id"].asString())
+        assertEquals("<p>Kotlin</p>", result["content"].asString())
         assertEquals(
             objectMapper.readTree(
                 """

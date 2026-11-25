@@ -1,13 +1,14 @@
 package dev.mastodon.streaming.dto
 
-import com.fasterxml.jackson.databind.ObjectMapper
-
-import com.fasterxml.jackson.databind.node.TextNode
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import tools.jackson.databind.json.JsonMapper
+import tools.jackson.databind.node.StringNode
 
 class RedisMessageTest {
-    private val objectMapper = ObjectMapper().findAndRegisterModules()
+    private val objectMapper = JsonMapper.builder()
+        .findAndAddModules()
+        .build()
 
     @Test
     fun `object payloads are encoded as json`() {
@@ -16,7 +17,7 @@ class RedisMessageTest {
 
     @Test
     fun `string payloads are transmitted as they are`() {
-        assertEquals("109", RedisMessage("delete", TextNode("109")).encodedPayload)
+        assertEquals("109", RedisMessage("delete", StringNode("109")).encodedPayload)
     }
 
     @Test
@@ -28,6 +29,6 @@ class RedisMessageTest {
     fun `messages are deserialized ignoring unknown properties`() {
         val message = objectMapper.readValue("""{"event": "delete", "payload": "109", "queued_at": 1700000000000, "extra": true}""", RedisMessage::class.java)
 
-        assertEquals(RedisMessage("delete", TextNode("109"), 1_700_000_000_000), message)
+        assertEquals(RedisMessage("delete", StringNode("109"), 1_700_000_000_000), message)
     }
 }

@@ -1,12 +1,13 @@
 package dev.mastodon.streaming.dto
 
-import com.fasterxml.jackson.databind.ObjectMapper
-
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import tools.jackson.databind.json.JsonMapper
 
 class SubscribeTest {
-    private val objectMapper = ObjectMapper().findAndRegisterModules()
+    private val objectMapper = JsonMapper.builder()
+        .findAndAddModules()
+        .build()
 
     @Test
     fun `stream can be sent as a string`() {

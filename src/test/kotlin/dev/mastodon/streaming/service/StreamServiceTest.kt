@@ -11,9 +11,6 @@ import dev.mastodon.streaming.util.ChannelName
 import dev.mastodon.streaming.util.session.ConnectionType
 import dev.mastodon.streaming.withField
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.NullNode
-import com.fasterxml.jackson.databind.node.TextNode
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -36,14 +33,20 @@ import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.whenever
+import tools.jackson.databind.json.JsonMapper
+import tools.jackson.databind.node.NullNode
+import tools.jackson.databind.node.StringNode
 
 import java.util.concurrent.ExecutorService
 
 @ExtendWith(MockitoExtension::class)
 class StreamServiceTest {
+    private val status = JsonMapper.builder()
+        .findAndAddModules()
+        .build()
+        .readTree("""{"id":"1"}""")
     private val session = FakeSession(AccessToken(tokenId = 10, resourceOwnerId = 20, accountId = 30, scopes = "read", permissions = 0))
     private val stopHeartbeat: () -> Unit = mock()
-    private val status = ObjectMapper().findAndRegisterModules().readTree("""{"id":"1"}""")
     private val publicStream = ChannelResolution(ChannelName.PUBLIC, StreamParams(), listOf("timeline:public"), needsFiltering = true)
     private val hashtagStream = ChannelResolution(ChannelName.HASHTAG, StreamParams(tag = "kotlin"), listOf("timeline:hashtag:kotlin"), needsFiltering = false)
 
@@ -179,7 +182,7 @@ class StreamServiceTest {
 
     @Test
     fun `other events of filtered streams are transmitted directly`() {
-        subscribe(publicStream)(RedisMessage("delete", TextNode("1")))
+        subscribe(publicStream)(RedisMessage("delete", StringNode("1")))
 
         assertEquals(listOf(SentMessage(listOf("public"), "delete", "1")), session.sent)
         verifyNoInteractions(statusFilterService, executor)

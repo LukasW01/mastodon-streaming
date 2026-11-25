@@ -1,8 +1,8 @@
 package dev.mastodon.streaming.dto
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter
-import com.fasterxml.jackson.databind.JsonNode
 import io.quarkus.runtime.annotations.RegisterForReflection
+import tools.jackson.databind.JsonNode
 
 /**
  * The payload + the FilterResults as the `filtered` property. To reach this

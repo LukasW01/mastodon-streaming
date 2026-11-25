@@ -4,9 +4,9 @@ import dev.mastodon.streaming.util.primitives.RegexPattern
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.JsonNode
 import io.quarkus.runtime.annotations.RegisterForReflection
 import org.jsoup.Jsoup
+import tools.jackson.databind.JsonNode
 
 /**
  * The payload of `update` and `status.update` events, which is a Status entity.
@@ -49,7 +49,7 @@ data class StatusPayload(
             .replace(RegexPattern.BR_TAG.regex, "\n")
             .replace("</p><p>", "\n\n")
             .let { searchableContent ->
-                return Jsoup.parseBodyFragment(searchableContent).body().wholeText()
+                return runCatching { Jsoup.parseBodyFragment(searchableContent).body().wholeText() }.getOrNull().toString()
             }
     }
 

@@ -15,7 +15,6 @@ repositories {
 }
 
 dependencies {
-    implementation enforcedPlatform("${quarkusPlatformGroupId}:quarkus-camel-bom:${quarkusPlatformVersion}")
     implementation enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}")
     implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8'
     implementation 'io.quarkus:quarkus-kotlin'
@@ -29,15 +28,12 @@ dependencies {
     implementation 'io.quarkus:quarkus-smallrye-health'
     implementation 'io.quarkus:quarkus-smallrye-openapi'
     implementation 'io.quarkus:quarkus-container-image-docker'
-    implementation 'io.quarkus:quarkus-arc'
     implementation 'io.quarkus:quarkus-hibernate-orm'
     implementation 'io.quarkus:quarkus-hibernate-orm-panache'
     implementation 'io.quarkus:quarkus-hibernate-validator'
     implementation 'io.quarkus:quarkus-hibernate-orm-panache-kotlin'
-    implementation 'org.apache.camel.quarkus:camel-quarkus-jsoup'
-    implementation 'io.quarkiverse.loggingsentry:quarkus-logging-sentry:2.3.6'
-    implementation 'io.quarkiverse.bucket4j:quarkus-bucket4j:1.0.7'
-    implementation 'io.quarkiverse.jdbc:quarkus-jdbc-sqlite4j:0.0.8'
+    implementation 'org.jsoup:jsoup:1.24.1'
+    implementation 'io.quarkiverse.loggingsentry:quarkus-logging-sentry:4.0.0'
     testImplementation 'io.quarkus:quarkus-junit'
     testImplementation 'io.rest-assured:rest-assured'
     testImplementation 'io.quarkus:quarkus-junit-mockito'
@@ -82,15 +78,13 @@ spotless {
     }
 }
 
-subprojects {
-    tasks.withType(Test).tap {
-        configureEach {
-            def mockitoAgent = configurations.testRuntimeClasspath.find {
-                it.name.contains('mockito-core')
-            }
-            if (mockitoAgent) {
-                jvmArgs "-javaagent:${mockitoAgent.absolutePath}"
-            }
+tasks.withType(Test).tap {
+    configureEach {
+        def mockitoAgent = configurations.testRuntimeClasspath.find {
+            it.name.contains('mockito-core')
+        }
+        if (mockitoAgent) {
+            jvmArgs "-javaagent:${mockitoAgent.absolutePath}"
         }
     }
 }

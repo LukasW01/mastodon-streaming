@@ -1,15 +1,16 @@
 package dev.mastodon.streaming.dto
 
-import com.fasterxml.jackson.databind.ObjectMapper
-
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import tools.jackson.databind.json.JsonMapper
 
 class StatusPayloadTest {
-    private val objectMapper = ObjectMapper().findAndRegisterModules()
+    private val objectMapper = JsonMapper.builder()
+        .findAndAddModules()
+        .build()
     private val local = StatusPayload(account = StatusPayload.Account(id = 2, username = "alice", acct = "alice"))
     private val remote = StatusPayload(account = StatusPayload.Account(id = 3, username = "bob", acct = "bob@remote.example"))
 

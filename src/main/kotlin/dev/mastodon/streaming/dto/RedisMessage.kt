@@ -3,8 +3,8 @@ package dev.mastodon.streaming.dto
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.JsonNode
 import io.quarkus.runtime.annotations.RegisterForReflection
+import tools.jackson.databind.JsonNode
 
 /**
  * An object with an `event` and `payload` property. Some events also include a
@@ -22,5 +22,5 @@ data class RedisMessage(
      * listeners of the channel.
      */
     @get:JsonIgnore
-    val encodedPayload: String by lazy { payload?.takeIf { it.isTextual }?.textValue() ?: payload.toString() }
+    val encodedPayload: String by lazy { payload?.takeIf { it.isString }?.stringValue() ?: payload.toString() }
 }

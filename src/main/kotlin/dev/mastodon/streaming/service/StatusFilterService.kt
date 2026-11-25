@@ -11,11 +11,11 @@ import dev.mastodon.streaming.dto.StatusPayload
 import dev.mastodon.streaming.dto.UserCustomFilter
 import dev.mastodon.streaming.util.session.StreamSession
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import io.quarkus.logging.Log
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.enterprise.context.control.ActivateRequestContext
 import jakarta.inject.Inject
+import tools.jackson.databind.ObjectMapper
 
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -82,7 +82,6 @@ class StatusFilterService {
 
     /** Apply the custom filters of the account against the payload, constructing a `filtered` array of FilterResult entities */
     private fun applyFilters(session: StreamSession, status: StatusPayload): List<FilterResult> =
-        // Just in-case Jsoup fails to find text in searchableContent
         status.searchableText()
             .takeIf { it.isNotEmpty() }
             ?.let { textContent ->

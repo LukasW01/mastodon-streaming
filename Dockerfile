@@ -1,6 +1,7 @@
 # Stage 1: Build quarkus
 FROM quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-25 AS gradle
 
+USER root
 WORKDIR /app
 COPY . .
 
