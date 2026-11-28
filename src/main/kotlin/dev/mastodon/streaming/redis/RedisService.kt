@@ -1,4 +1,4 @@
-package dev.mastodon.streaming.service
+package dev.mastodon.streaming.redis
 
 import dev.mastodon.streaming.dto.RedisMessage
 import dev.mastodon.streaming.util.Units

@@ -1,4 +1,4 @@
-package dev.mastodon.streaming.service
+package dev.mastodon.streaming.stream
 
 import dev.mastodon.streaming.FakeSession
 import dev.mastodon.streaming.db.account.AccountService

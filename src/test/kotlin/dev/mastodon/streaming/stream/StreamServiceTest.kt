@@ -1,4 +1,4 @@
-package dev.mastodon.streaming.service
+package dev.mastodon.streaming.stream
 
 import dev.mastodon.streaming.FakeSession
 import dev.mastodon.streaming.SentMessage
@@ -7,6 +7,7 @@ import dev.mastodon.streaming.dto.ChannelResolution
 import dev.mastodon.streaming.dto.RedisMessage
 import dev.mastodon.streaming.dto.StreamParams
 import dev.mastodon.streaming.prometheus.Metrics
+import dev.mastodon.streaming.redis.RedisService
 import dev.mastodon.streaming.util.ChannelName
 import dev.mastodon.streaming.util.session.ConnectionType
 import dev.mastodon.streaming.withField

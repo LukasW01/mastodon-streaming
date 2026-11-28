@@ -1,8 +1,8 @@
 package dev.mastodon.streaming.controller
 
 import dev.mastodon.streaming.dto.StreamParams
-import dev.mastodon.streaming.service.ChannelService
-import dev.mastodon.streaming.service.StreamService
+import dev.mastodon.streaming.stream.ChannelService
+import dev.mastodon.streaming.stream.StreamService
 import dev.mastodon.streaming.util.ChannelName
 import dev.mastodon.streaming.util.mapper.WebApplicationMapperException
 import dev.mastodon.streaming.util.primitives.isTruthy
