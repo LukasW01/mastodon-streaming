@@ -1,7 +1,6 @@
-package dev.mastodon.streaming.stream
+package dev.mastodon.streaming.redis
 
 import dev.mastodon.streaming.dto.RedisMessage
-import dev.mastodon.streaming.redis.RedisService
 import dev.mastodon.streaming.withField
 
 import io.quarkus.redis.datasource.ReactiveRedisDataSource
