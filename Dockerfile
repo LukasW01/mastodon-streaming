@@ -11,7 +11,7 @@ RUN ./gradlew build -Dquarkus.native.enabled=true -Dquarkus.package.jar.enabled=
 # Stage 2: Quarkus micro image
 FROM quay.io/quarkus/quarkus-micro-image:2.0
 ARG PROJECT=mastodon-streaming
-ARG VERSION=0.5.0
+ARG VERSION=4.7.6
 ARG PORT=4000
 
 # Copy the Quarkus runner
