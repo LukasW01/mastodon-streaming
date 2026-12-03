@@ -12,6 +12,9 @@ include:
 
 exclude:
   - name: UnusedSymbol
+  - name: CdiInjectionPointsInspection
+  - name: DestructingShortFormNameMismatch
+  - name: CustomComponentDestructuringMigration
 
 projectJDK: 25
 

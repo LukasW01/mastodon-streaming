@@ -73,13 +73,13 @@ class StreamService {
     fun removeSubscription(session: StreamSession, channelIds: List<String>) {
         Log.infof("Ending stream %s for account %s", channelIds, session.account.accountId)
 
-        session.subscriptions.remove(channelIds.joinToString(CHANNEL_IDS_SEPARATOR))?.let { subscription ->
-            channelIds.forEach { channelId -> redisService.unsubscribe(channelId, subscription.listener) }
+        session.subscriptions.remove(channelIds.joinToString(CHANNEL_IDS_SEPARATOR))
+            ?.also { (channelName, listener) ->
+                channelIds.forEach { channelId -> redisService.unsubscribe(channelId, listener) }
 
-            metrics.connectedChannels(session.type, subscription.channelName).decrementAndGet()
-
-            subscription.stopHeartbeat()
-        }
+                metrics.connectedChannels(session.type, channelName).decrementAndGet()
+            }
+            ?.stopHeartbeat()
     }
 
     private fun subscribeToSystemChannel(session: StreamSession) {
