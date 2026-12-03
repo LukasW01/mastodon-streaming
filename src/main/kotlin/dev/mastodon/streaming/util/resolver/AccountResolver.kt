@@ -26,6 +26,6 @@ class AccountResolver {
 
         val token = if (authorization.isNullOrEmpty()) accessToken else authorization.removePrefix("Bearer ")
 
-        return tokenService.findTokenDetailsDto(token) ?: throw WebApplicationMapperException("Invalid access token", Response.Status.UNAUTHORIZED.statusCode)
+        return tokenService.findTokenDetailsDto(token!!) ?: throw WebApplicationMapperException("Invalid access token", Response.Status.UNAUTHORIZED.statusCode)
     }
 }
