@@ -7,7 +7,7 @@ plugins {
 }
 
 group 'dev.mastodon.streaming'
-version '4.7.6'
+version '5.0.0'
 
 repositories {
     mavenCentral()
