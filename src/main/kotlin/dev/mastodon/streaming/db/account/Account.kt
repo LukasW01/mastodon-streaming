@@ -23,7 +23,8 @@ import kotlin.collections.List
         ),
         Index(
             name = "index_accounts_on_uri",
-            columnList = "uri"
+            columnList = "uri",
+            unique = true
         ),
         Index(
             name = "index_accounts_on_url",
@@ -42,9 +43,6 @@ class Account : PanacheEntityBase() {
 
     @Column(name = "domain", length = Integer.MAX_VALUE)
     var domain: String? = null
-
-    @Column(name = "private_key", length = Integer.MAX_VALUE)
-    var privateKey: String? = null
 
     @Column(name = "url", length = Integer.MAX_VALUE)
     var url: String? = null
@@ -163,6 +161,9 @@ class Account : PanacheEntityBase() {
     @Column(name = "requested_review_at")
     var requestedReviewAt: LocalDateTime? = null
 
+    @Column(name = "requested_deletion_at")
+    var requestedDeletionAt: LocalDateTime? = null
+
     @NotNull
     @ColumnDefault("false")
     @Column(name = "indexable")
@@ -175,6 +176,47 @@ class Account : PanacheEntityBase() {
     @ColumnDefault("1")
     @Column(name = "id_scheme")
     var idScheme: Int? = null
+
+    @NotNull
+    @ColumnDefault("0")
+    @Column(name = "feature_approval_policy", nullable = false)
+    var featureApprovalPolicy: Int = 0
+
+    @NotNull
+    @ColumnDefault("''")
+    @Column(
+        name = "avatar_description",
+        nullable = false,
+        length = Integer.MAX_VALUE
+    )
+    var avatarDescription: String = ""
+
+    @NotNull
+    @ColumnDefault("''")
+    @Column(
+        name = "header_description",
+        nullable = false,
+        length = Integer.MAX_VALUE
+    )
+    var headerDescription: String = ""
+
+    @NotNull
+    @ColumnDefault("true")
+    @Column(name = "show_media", nullable = false)
+    var showMedia: Boolean = false
+
+    @NotNull
+    @ColumnDefault("true")
+    @Column(name = "show_media_replies", nullable = false)
+    var showMediaReplies: Boolean = false
+
+    @NotNull
+    @ColumnDefault("true")
+    @Column(name = "show_featured", nullable = false)
+    var showFeatured: Boolean = false
+
+    @Column(name = "collections_url", length = Integer.MAX_VALUE)
+    var collectionsUrl: String? = null
 
     @NotBlank
     @ColumnDefault("''")

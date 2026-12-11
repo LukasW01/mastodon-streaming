@@ -117,6 +117,9 @@ class User : PanacheEntityBase() {
     @Column(name = "approved", nullable = false)
     var approved: Boolean? = null
 
+    @Column(name = "created_by_application_id")
+    var createdByApplication: Long = 0
+
     @Column(name = "sign_in_token", length = Integer.MAX_VALUE)
     var signInToken: String? = null
 
