@@ -137,7 +137,7 @@ class StreamService {
             //
             // The channels that need filtering are determined in
             // `ChannelService.channelNameToIds`:
-            if (!resolution.needsFiltering || message.event !in Filter.events) {
+            if (!resolution.filtering || message.event !in Filter.events) {
                 transmit(message.event, message.encodedPayload)
                 return
             }

@@ -70,7 +70,7 @@ class ChannelNameTest {
 
     @Test
     fun `channel resolutions use the stream name of their channel`() {
-        val resolution = ChannelResolution(ChannelName.HASHTAG, StreamParams(tag = "Kotlin"), listOf("timeline:hashtag:kotlin"), needsFiltering = true)
+        val resolution = ChannelResolution(ChannelName.HASHTAG, StreamParams(tag = "Kotlin"), listOf("timeline:hashtag:kotlin"), filtering = true)
 
         assertEquals(listOf("hashtag", "Kotlin"), resolution.streamName)
     }

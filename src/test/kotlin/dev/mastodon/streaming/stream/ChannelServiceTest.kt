@@ -56,7 +56,7 @@ class ChannelServiceTest {
         val resolution = channelService.channelNameToIds(account, ChannelName.USER, StreamParams())
 
         assertEquals(listOf("timeline:30", "timeline:30:notifications"), resolution.channelIds)
-        assertFalse(resolution.needsFiltering)
+        assertFalse(resolution.filtering)
         verifyNoInteractions(settingService)
     }
 
@@ -74,7 +74,7 @@ class ChannelServiceTest {
         val resolution = channelService.channelNameToIds(account, channel, StreamParams())
 
         assertEquals(listOf(channelId), resolution.channelIds)
-        assertFalse(resolution.needsFiltering)
+        assertFalse(resolution.filtering)
     }
 
     @ParameterizedTest
@@ -90,7 +90,7 @@ class ChannelServiceTest {
         val resolution = channelService.channelNameToIds(account, channel, StreamParams())
 
         assertEquals(listOf(channelId), resolution.channelIds)
-        assertTrue(resolution.needsFiltering)
+        assertTrue(resolution.filtering)
     }
 
     @Test
@@ -101,7 +101,7 @@ class ChannelServiceTest {
         assertEquals(listOf("timeline:hashtag:cafe"), resolution.channelIds)
         assertEquals(listOf("hashtag", "#Café"), resolution.streamName)
         assertEquals(params, resolution.params)
-        assertTrue(resolution.needsFiltering)
+        assertTrue(resolution.filtering)
     }
 
     @Test
@@ -127,7 +127,7 @@ class ChannelServiceTest {
         val resolution = channelService.channelNameToIds(account, ChannelName.LIST, StreamParams(list = "5"))
 
         assertEquals(listOf("timeline:list:5"), resolution.channelIds)
-        assertFalse(resolution.needsFiltering)
+        assertFalse(resolution.filtering)
     }
 
     @Test
@@ -160,7 +160,7 @@ class ChannelServiceTest {
     fun accountsThatCanViewFeedsIgnoreFeedSettings(channel: ChannelName) {
         val resolution = channelService.channelNameToIds(account.copy(permissions = Permissions.VIEW_FEEDS), channel, StreamParams(tag = "kotlin"))
 
-        assertTrue(resolution.needsFiltering)
+        assertTrue(resolution.filtering)
         assertFalse(resolution.filterLocal)
         assertFalse(resolution.filterRemote)
         verifyNoInteractions(settingService)

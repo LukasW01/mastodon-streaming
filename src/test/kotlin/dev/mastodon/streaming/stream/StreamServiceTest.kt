@@ -48,8 +48,8 @@ class StreamServiceTest {
         .readTree("""{"id":"1"}""")
     private val session = FakeSession(AccessToken(tokenId = 10, resourceOwnerId = 20, accountId = 30, scopes = "read", permissions = 0))
     private val stopHeartbeat: () -> Unit = mock()
-    private val publicStream = ChannelResolution(ChannelName.PUBLIC, StreamParams(), listOf("timeline:public"), needsFiltering = true)
-    private val hashtagStream = ChannelResolution(ChannelName.HASHTAG, StreamParams(tag = "kotlin"), listOf("timeline:hashtag:kotlin"), needsFiltering = false)
+    private val publicStream = ChannelResolution(ChannelName.PUBLIC, StreamParams(), listOf("timeline:public"), filtering = true)
+    private val hashtagStream = ChannelResolution(ChannelName.HASHTAG, StreamParams(tag = "kotlin"), listOf("timeline:hashtag:kotlin"), filtering = false)
 
     @Spy
     private val metrics: Metrics = Metrics().withField("registry", SimpleMeterRegistry())
@@ -105,7 +105,7 @@ class StreamServiceTest {
 
     @Test
     fun `subscribing listens to all channels of the stream`() {
-        val resolution = ChannelResolution(ChannelName.USER, StreamParams(), listOf("timeline:30", "timeline:30:notifications"), needsFiltering = false)
+        val resolution = ChannelResolution(ChannelName.USER, StreamParams(), listOf("timeline:30", "timeline:30:notifications"), filtering = false)
         val listener = subscribe(resolution)
 
         verify(redisService).subscribe("timeline:30", listener)

@@ -7,7 +7,7 @@ data class ChannelResolution(
     val channelName: ChannelName,
     val params: StreamParams,
     val channelIds: List<String>,
-    val needsFiltering: Boolean,
+    val filtering: Boolean,
     val filterLocal: Boolean = false,
     val filterRemote: Boolean = false,
 ) {

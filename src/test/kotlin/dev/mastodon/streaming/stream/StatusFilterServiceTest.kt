@@ -52,7 +52,7 @@ private const val REMOTE_STATUS = """
 class StatusFilterServiceTest {
     private val account = AccessToken(tokenId = 10, resourceOwnerId = 20, accountId = 30, scopes = "read", permissions = 0)
     private val session = FakeSession(account)
-    private val resolution = ChannelResolution(ChannelName.PUBLIC, StreamParams(), listOf("timeline:public"), needsFiltering = true)
+    private val resolution = ChannelResolution(ChannelName.PUBLIC, StreamParams(), listOf("timeline:public"), filtering = true)
     private val keyword = FilterKeyword(7, "Languages", listOf("home", "public"), null, 0, "kotlin", false)
 
     @Spy

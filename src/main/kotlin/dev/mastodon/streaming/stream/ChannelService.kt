@@ -34,17 +34,17 @@ class ChannelService {
             ?: throw WebApplicationMapperException("Unknown stream type", Response.Status.BAD_REQUEST.statusCode)
         val channelIds = channelIds(account, channelName, params)
 
-        channelName.type ?: return ChannelResolution(channelName, params, channelIds, needsFiltering = false)
+        channelName.type ?: return ChannelResolution(channelName, params, channelIds, filtering = false)
         
         if (account.permissions and Permissions.VIEW_FEEDS != 0L) {
-            return ChannelResolution(channelName, params, channelIds, needsFiltering = true)
+            return ChannelResolution(channelName, params, channelIds, filtering = true)
         }
 
         settingService.findByKind(channelName.type)
             .filter { it.value?.contains(Regex("disabled")) == true }
             .map { it.variable }
             .let { disabled ->
-                return ChannelResolution(channelName, params, channelIds, needsFiltering = true).copy(
+                return ChannelResolution(channelName, params, channelIds, filtering = true).copy(
                     filterLocal = disabled.any { it.startsWith("local_") },
                     filterRemote = disabled.any { it.startsWith("remote_") },
                 )
