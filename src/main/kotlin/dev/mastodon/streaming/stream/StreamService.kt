@@ -4,12 +4,12 @@ import dev.mastodon.streaming.dto.ChannelResolution
 import dev.mastodon.streaming.dto.RedisMessage
 import dev.mastodon.streaming.prometheus.Metrics
 import dev.mastodon.streaming.redis.RedisService
+import dev.mastodon.streaming.session.StreamSession
+import dev.mastodon.streaming.session.Subscription
+import dev.mastodon.streaming.session.SubscriptionListener
+import dev.mastodon.streaming.session.channelIds
 import dev.mastodon.streaming.util.ChannelName
 import dev.mastodon.streaming.util.Filter
-import dev.mastodon.streaming.util.session.StreamSession
-import dev.mastodon.streaming.util.session.Subscription
-import dev.mastodon.streaming.util.session.SubscriptionListener
-import dev.mastodon.streaming.util.session.channelIds
 
 import io.quarkus.logging.Log
 import io.quarkus.virtual.threads.VirtualThreads

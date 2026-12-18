@@ -9,7 +9,7 @@ import dev.mastodon.streaming.dto.FilteredStatus
 import dev.mastodon.streaming.dto.RedisMessage
 import dev.mastodon.streaming.dto.StatusPayload
 import dev.mastodon.streaming.dto.UserCustomFilter
-import dev.mastodon.streaming.util.session.StreamSession
+import dev.mastodon.streaming.session.StreamSession
 
 import io.quarkus.logging.Log
 import jakarta.enterprise.context.ApplicationScoped

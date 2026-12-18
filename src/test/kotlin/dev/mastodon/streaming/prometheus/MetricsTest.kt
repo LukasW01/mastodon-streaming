@@ -1,7 +1,7 @@
 package dev.mastodon.streaming.prometheus
 
+import dev.mastodon.streaming.session.ConnectionType
 import dev.mastodon.streaming.util.ChannelName
-import dev.mastodon.streaming.util.session.ConnectionType
 
 import io.micrometer.core.instrument.MeterRegistry
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry

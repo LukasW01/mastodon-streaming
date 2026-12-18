@@ -1,4 +1,4 @@
-package dev.mastodon.streaming.util.session
+package dev.mastodon.streaming.session
 
 import dev.mastodon.streaming.dto.AccessToken
 

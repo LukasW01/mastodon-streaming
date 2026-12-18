@@ -4,10 +4,10 @@ import dev.mastodon.streaming.auth.WebSocketHttpUpgradeAuth
 import dev.mastodon.streaming.dto.ErrorResponse
 import dev.mastodon.streaming.dto.StreamParams
 import dev.mastodon.streaming.dto.Subscribe
+import dev.mastodon.streaming.session.WsSession
 import dev.mastodon.streaming.stream.ChannelService
 import dev.mastodon.streaming.stream.StreamService
 import dev.mastodon.streaming.util.ChannelName
-import dev.mastodon.streaming.util.session.WsSession
 
 import io.netty.handler.codec.http.QueryStringDecoder
 import io.quarkus.logging.Log

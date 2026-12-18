@@ -1,7 +1,8 @@
 package dev.mastodon.streaming.prometheus
 
+import dev.mastodon.streaming.session.ConnectionType
 import dev.mastodon.streaming.util.ChannelName
-import dev.mastodon.streaming.util.session.ConnectionType
+
 import io.micrometer.core.instrument.Counter
 import io.micrometer.core.instrument.Gauge
 import io.micrometer.core.instrument.MeterRegistry
@@ -9,6 +10,7 @@ import io.quarkus.runtime.Startup
 import jakarta.annotation.PostConstruct
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
+
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 

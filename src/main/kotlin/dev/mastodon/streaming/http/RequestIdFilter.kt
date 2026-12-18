@@ -1,4 +1,4 @@
-package dev.mastodon.streaming.util
+package dev.mastodon.streaming.http
 
 import io.quarkus.vertx.http.runtime.filters.Filters
 import jakarta.enterprise.context.ApplicationScoped

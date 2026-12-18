@@ -1,13 +1,13 @@
 package dev.mastodon.streaming.controller
 
+import dev.mastodon.streaming.auth.AccountResolver
 import dev.mastodon.streaming.dto.StreamParams
+import dev.mastodon.streaming.session.EventSourceSession
 import dev.mastodon.streaming.stream.ChannelService
 import dev.mastodon.streaming.stream.StreamService
 import dev.mastodon.streaming.util.ChannelName
 import dev.mastodon.streaming.util.mapper.WebApplicationMapperException
 import dev.mastodon.streaming.util.primitives.isTruthy
-import dev.mastodon.streaming.util.resolver.AccountResolver
-import dev.mastodon.streaming.util.session.EventSourceSession
 
 import io.smallrye.common.annotation.Blocking
 import io.smallrye.mutiny.Multi

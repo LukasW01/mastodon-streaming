@@ -8,8 +8,8 @@ import dev.mastodon.streaming.dto.RedisMessage
 import dev.mastodon.streaming.dto.StreamParams
 import dev.mastodon.streaming.prometheus.Metrics
 import dev.mastodon.streaming.redis.RedisService
+import dev.mastodon.streaming.session.ConnectionType
 import dev.mastodon.streaming.util.ChannelName
-import dev.mastodon.streaming.util.session.ConnectionType
 import dev.mastodon.streaming.withField
 
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry

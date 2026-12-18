@@ -1,8 +1,8 @@
 package dev.mastodon.streaming
 
 import dev.mastodon.streaming.dto.AccessToken
-import dev.mastodon.streaming.util.session.ConnectionType
-import dev.mastodon.streaming.util.session.StreamSession
+import dev.mastodon.streaming.session.ConnectionType
+import dev.mastodon.streaming.session.StreamSession
 
 /** A message a [FakeSession] transmitted to its client. */
 data class SentMessage(

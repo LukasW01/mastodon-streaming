@@ -1,8 +1,8 @@
 package dev.mastodon.streaming.redis
 
 import dev.mastodon.streaming.dto.RedisMessage
+import dev.mastodon.streaming.session.SubscriptionListener
 import dev.mastodon.streaming.util.Units
-import dev.mastodon.streaming.util.session.SubscriptionListener
 
 import io.quarkus.logging.Log
 import io.quarkus.redis.datasource.ReactiveRedisDataSource
@@ -16,6 +16,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.time.Duration
 import java.util.Optional
 import java.util.concurrent.ConcurrentHashMap
+
 import kotlin.jvm.optionals.getOrNull
 
 private typealias Listeners = MutableSet<SubscriptionListener>

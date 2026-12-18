@@ -1,4 +1,4 @@
-package dev.mastodon.streaming.util.resolver
+package dev.mastodon.streaming.auth
 
 import dev.mastodon.streaming.db.token.AccessTokenService
 import dev.mastodon.streaming.dto.AccessToken
