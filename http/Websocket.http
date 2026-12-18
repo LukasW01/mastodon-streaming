@@ -1,0 +1,9 @@
+### Websocket
+WEBSOCKET ws://localhost:4000/api/v1/streaming
+Content-Type: application/json
+Sec-WebSocket-Protocol: {{token}}
+
+{
+  "type":"subscribe",
+  "stream":"public"
+}

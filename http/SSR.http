@@ -1,0 +1,4 @@
+### Event Source
+GET http://localhost:4000/api/v1/streaming/public
+Content-Type: text/event-stream
+Authorization: Bearer {{token}}

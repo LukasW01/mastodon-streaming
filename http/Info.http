@@ -1,0 +1,5 @@
+### Healh
+GET http://localhost:4000/health
+
+### Healh (DB / APP)
+GET http://localhost:4000/health/app
