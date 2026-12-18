@@ -3,7 +3,7 @@ package dev.mastodon.streaming.util.primitives
 import java.text.Normalizer
 
 /**
- * See app/lib/ascii_folder.rb for the canon definitions
+ * See app/lib/ascii_folding.rb for the canon definitions
  * of these constants
  */
 private const val NON_ASCII_CHARS = "ÀÁÂÃÄÅàáâãäåĀāĂăĄąÇçĆćĈĉĊċČčÐðĎďĐđÈÉÊËèéêëĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħÌÍÎÏìíîïĨĩĪīĬĭĮįİıĴĵĶķĸĹĺĻ" +

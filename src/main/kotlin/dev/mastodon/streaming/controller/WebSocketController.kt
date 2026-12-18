@@ -77,7 +77,7 @@ class WebSocketController {
      */
     @OnError
     fun onDecodeError(ws: WebSocketConnection, err: TextDecodeException) {
-        Log.error("Error parsing message from user ${ws.userData().get(UserData.TypedKey<WsSession>("session")).account
+        Log.error("Error parsing message from user: ${ws.userData().get(UserData.TypedKey<WsSession>("session")).account
             .accountId}", err)
     }
 
@@ -95,7 +95,7 @@ class WebSocketController {
         } catch (err: RuntimeException) {
             Log.error("Websocket subscribe error", err)
 
-            session.sendCustom(ErrorResponse("Error subscribing from channel"))
+            session.sendCustom(ErrorResponse("Error subscribing to channel"))
         }
     }
 

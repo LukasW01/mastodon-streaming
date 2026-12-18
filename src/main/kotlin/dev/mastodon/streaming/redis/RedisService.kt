@@ -16,6 +16,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.time.Duration
 import java.util.Optional
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.jvm.optionals.getOrNull
 
 private typealias Listeners = MutableSet<SubscriptionListener>
 
@@ -26,7 +27,6 @@ private typealias Listeners = MutableSet<SubscriptionListener>
  * subscription covering all `timeline:*` channels is opened on startup, and
  * each message is handed to the listeners of its channel.
  */
-@Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
 @ApplicationScoped
 class RedisService {
     private val subs: ConcurrentHashMap<String, Listeners> = ConcurrentHashMap()
@@ -46,15 +46,15 @@ class RedisService {
 
     private fun connect() {
         redisDataSource.pubsub(RedisMessage::class.java)
-            .subscribeToPattern(redisNamespaced("timeline:*"), ::onRedisMessage, {}) { err -> Log.error("Redis Client Error!", err) }
+            .subscribeToPattern(redisNamespaced("timeline:*"), ::onRedisMessage, {}) { err -> Log.error("Redis client error!", err) }
             .onFailure()
-            .invoke { err -> Log.error("Redis Client Error!", err) }
+            .invoke { err -> Log.error("Redis client error!", err) }
             .onFailure()
             .retry()
             .withBackOff(Duration.ofSeconds(Units.RECONNECT_DELAY_SECONDS), Duration.ofSeconds(Units.RECONNECT_MAX_BACKOFF_SECONDS))
             .indefinitely()
             .subscribe()
-            .with({ Log.info("Subscribed to Redis") }) { err -> Log.error("Redis Client Error!", err) }
+            .with({ Log.info("Subscribed to Redis") }) { err -> Log.error("Redis client error!", err) }
     }
 
     /**
@@ -93,7 +93,7 @@ class RedisService {
      * subscribe/unsubscribe which have "channel" instead of "key" arguments
      */
     private fun redisNamespaced(keyOrChannel: String): String =
-        namespace.map { "$it:$keyOrChannel" }.orElse(keyOrChannel)
+        namespace.getOrNull()?.let { "$it:$keyOrChannel" } ?: keyOrChannel
 
     /**
      * Removes the redis namespace from a channel name
@@ -101,7 +101,7 @@ class RedisService {
      * to separate it
      */
     private fun redisUnnamespaced(channel: String): String =
-        namespace.map { channel.removePrefix("$it:") }.orElse(channel)
+        namespace.getOrNull()?.let { channel.removePrefix("$it:") } ?: channel
 
     /**
      * Tells Rails which timelines have an active stream.
