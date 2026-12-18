@@ -24,6 +24,28 @@ Run the application:
 gradle quarkusDev
 ```
 
+## Docker
+
+A prebuilt image is published at `ghcr.io/lukasw01/mastodon-streaming`. Run the streaming server with Docker Compose, pointing it at your Mastodon PostgreSQL and Redis instances.
+
+```yaml
+services:
+  streaming:
+    image: ghcr.io/lukasw01/mastodon-streaming:latest
+    restart: unless-stopped
+    container_name: mastodon_streaming
+    ports:
+      - "4000:4000"
+    networks:
+      - app
+    environment:
+      - POSTGRES_USER=mastodon
+      - POSTGRES_JDBC_URL=jdbc:postgresql://db.lan:5432/mastodon
+      - POSTGRES_PASSWORD={{ postgres_pw }}
+      - REDIS_URL=redis://db.lan:6379/0
+      - REDIS_PASSWORD={{ redis_pw }}
+```
+
 ## Configuration
 
 The server is configured via environment variables. For local development, see an example in `.env.example`.
