@@ -24,7 +24,12 @@
 !.git/refs
 
 # Gradle
-/build/
-/.gradle/
+build/
+.gradle/
+
+# Kotlin
+.kotlin/
+
 # NPM
-/node_modules/
+node_modules/
+dist/
